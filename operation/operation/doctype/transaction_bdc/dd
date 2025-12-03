@@ -1,0 +1,100 @@
+frappe.ui.form.on("Transaction BDC", {
+    refresh(frm) {
+        frm.set_query('seller', function() {
+            return {
+                filters: { is_seller: 1 },
+                query: "operation.operation.doctype.transaction_bdc.transaction_bdc.get_seller_detail"
+            };
+        });
+
+        // Update both main doctype and child table column headers based on converted_to value
+        update_amount_column_header(frm);
+        update_receiving_amount_label(frm);
+    },
+
+    converted_to(frm) {
+        // Update column headers when converted_to field changes
+        update_amount_column_header(frm);
+        update_receiving_amount_label(frm);
+    },
+
+    selling_currency(frm) {
+        // Update to_receive column header when selling_currency changes
+        update_amount_column_header(frm);
+    },
+
+
+    agreed_exchange_rate(frm) {
+        if (frm.doc.agreed_exchange_rate) {
+            console.log("Setting exchange rate to agreed exchange rate:", frm.doc.agreed_exchange_rate);
+            // frm.set_value('exchange_rate', frm.doc.agreed_exchange_rate);
+        }},
+
+
+});
+
+function update_amount_column_header(frm) {
+    if (frm.doc.converted_to || frm.doc.selling_currency) {
+        // Get the child table field
+        let child_table_field = frm.get_field('buyer_amount');
+
+        if (child_table_field && child_table_field.grid) {
+            // Find the amount and to_receive columns
+            let amount_field = child_table_field.grid.docfields.find(df => df.fieldname === 'amount');
+            let to_receive_field = child_table_field.grid.docfields.find(df => df.fieldname === 'to_receive');
+
+            // Update amount column with converted_to currency
+            if (amount_field && frm.doc.converted_to) {
+                amount_field.label = `Amount (${frm.doc.converted_to})`;
+            }
+
+            // Update to_receive column with selling_currency
+            if (to_receive_field && frm.doc.selling_currency) {
+                to_receive_field.label = `To Receive (${frm.doc.selling_currency})`;
+            }
+
+            // Refresh the child table once to show updated headers
+            child_table_field.grid.refresh();
+
+            // Update the DOM directly for immediate visual feedback
+            setTimeout(() => {
+                if (amount_field && frm.doc.converted_to) {
+                    let amount_header = child_table_field.grid.wrapper.find(`[data-fieldname="amount"] .col-header-content`);
+                    if (amount_header.length) {
+                        amount_header.text(`Amount (${frm.doc.converted_to})`);
+                    }
+                }
+
+                if (to_receive_field && frm.doc.selling_currency) {
+                    let to_receive_header = child_table_field.grid.wrapper.find(`[data-fieldname="to_receive"] .col-header-content`);
+                    if (to_receive_header.length) {
+                        to_receive_header.text(`To Receive (${frm.doc.selling_currency})`);
+                    }
+                }
+            }, 100);
+        }
+    }
+}
+
+function update_receiving_amount_label(frm) {
+    if (frm.doc.converted_to) {
+        // Update the receiving_amount field label on the main doctype
+        let receiving_amount_field = frm.get_field('receiving_amount');
+
+        if (receiving_amount_field) {
+            // Update the field label to include the currency
+            receiving_amount_field.df.label = `Receiving Amount (${frm.doc.converted_to})`;
+
+            // Refresh the field to show updated label
+            receiving_amount_field.refresh();
+
+            // Also update the label in the DOM directly for immediate visual update
+            setTimeout(() => {
+                let label_element = frm.fields_dict.receiving_amount.wrapper.find('.control-label');
+                if (label_element.length) {
+                    label_element.text(`Receiving Amount (${frm.doc.converted_to})`);
+                }
+            }, 100);
+        }
+    }
+}

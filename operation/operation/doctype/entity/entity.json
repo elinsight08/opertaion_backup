@@ -1,0 +1,165 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "ENTY-.#####",
+ "creation": "2025-09-18 12:31:31.535201",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "entity_type",
+  "corporate_name",
+  "full_name",
+  "id_number",
+  "registration_number",
+  "column_break_yopo",
+  "phone_number",
+  "email",
+  "entity_name",
+  "column_break_fnrm",
+  "is_buyer",
+  "is_seller",
+  "enabled",
+  "address",
+  "section_break_bshr",
+  "supporting_documents",
+  "section_break_dlpu",
+  "list_of_directors"
+ ],
+ "fields": [
+  {
+   "default": "1",
+   "fieldname": "is_buyer",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is buyer"
+  },
+  {
+   "default": "1",
+   "fieldname": "is_seller",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Is seller"
+  },
+  {
+   "fieldname": "entity_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Entity type",
+   "options": "Individual\nCorporate"
+  },
+  {
+   "depends_on": "eval:doc.entity_type != \"Corporate\"",
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Full Name",
+   "mandatory_depends_on": "eval:doc.entity_type != \"Corporate\""
+  },
+  {
+   "depends_on": "eval:doc.entity_type == \"Corporate\"",
+   "fieldname": "corporate_name",
+   "fieldtype": "Data",
+   "label": "Corporate Name",
+   "mandatory_depends_on": "eval:doc.entity_type == \"Corporate\""
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "address"
+  },
+  {
+   "depends_on": "eval:doc.entity_type == \"Corporate\"",
+   "fieldname": "registration_number",
+   "fieldtype": "Data",
+   "label": "Registration Number"
+  },
+  {
+   "fieldname": "section_break_dlpu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "eval:doc.entity_type == \"Corporate\"",
+   "fieldname": "list_of_directors",
+   "fieldtype": "Table",
+   "label": "List of directors",
+   "options": "Director"
+  },
+  {
+   "fieldname": "column_break_yopo",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "column_break_fnrm",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_bshr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "supporting_documents",
+   "fieldtype": "Table",
+   "label": "Supporting Documents",
+   "options": "Support Document"
+  },
+  {
+   "depends_on": "eval:doc.entity_type != \"Corporate\"",
+   "fieldname": "id_number",
+   "fieldtype": "Data",
+   "label": "ID Number"
+  },
+  {
+   "fieldname": "phone_number",
+   "fieldtype": "Data",
+   "label": "Phone Number"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email"
+  },
+  {
+   "fieldname": "entity_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Entity Name",
+   "read_only": 1
+  },
+  {
+   "default": "1",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "enabled"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-10-21 14:49:57.305135",
+ "modified_by": "Administrator",
+ "module": "Operation",
+ "name": "Entity",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

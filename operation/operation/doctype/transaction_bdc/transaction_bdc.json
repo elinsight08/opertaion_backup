@@ -1,0 +1,212 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "TBDC-.#####",
+ "creation": "2025-09-18 12:57:50.368612",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_pl2i",
+  "seller",
+  "amended_from",
+  "selling_currency",
+  "amount_sold",
+  "branch",
+  "column_break_kxzx",
+  "entity_name",
+  "converted_to",
+  "receiving_amount",
+  "margin",
+  "column_break_jrbk",
+  "status",
+  "posting_date",
+  "agreed_exchange_rate",
+  "buyer_section",
+  "buying_rate",
+  "buyer_amount",
+  "total_amount",
+  "total_to_receive",
+  "section_break_mgao",
+  "narration"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_pl2i",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Transaction BDC",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "amount_sold",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount Sold",
+   "non_negative": 1,
+   "precision": "2",
+   "reqd": 1
+  },
+  {
+   "fieldname": "seller",
+   "fieldtype": "Link",
+   "label": "Seller",
+   "options": "Entity",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_kxzx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "1 unit of selling currency = X units of converted to",
+   "fieldname": "agreed_exchange_rate",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Selling Rate",
+   "non_negative": 1,
+   "precision": "5",
+   "reqd": 1
+  },
+  {
+   "fieldname": "narration",
+   "fieldtype": "Small Text",
+   "label": "Narration"
+  },
+  {
+   "fieldname": "buyer_section",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "selling_currency",
+   "fieldtype": "Link",
+   "label": "Selling Currency",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fieldname": "receiving_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Receiving Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "buyer_amount",
+   "fieldtype": "Table",
+   "options": "Selected Buyer"
+  },
+  {
+   "fieldname": "converted_to",
+   "fieldtype": "Link",
+   "label": "Converted To",
+   "options": "Currency",
+   "reqd": 1
+  },
+  {
+   "fetch_from": "seller.entity_name",
+   "fieldname": "entity_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Entity Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_mgao",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "total_amount",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Total Amount",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_to_receive",
+   "fieldtype": "Currency",
+   "hidden": 1,
+   "label": "Total To Receive",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "buying_rate",
+   "fieldtype": "Currency",
+   "label": "Buying Rate",
+   "precision": "5",
+   "reqd": 1
+  },
+  {
+   "default": "0.0",
+   "fieldname": "margin",
+   "fieldtype": "Currency",
+   "label": "Margin",
+   "precision": "2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_jrbk",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "branch",
+   "fieldtype": "Link",
+   "label": "Branch",
+   "options": "Branch",
+   "reqd": 1
+  },
+  {
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Pending\nApproved\nCompleted\nCancelled",
+   "read_only": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "reqd": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2025-11-06 08:59:12.932146",
+ "modified_by": "Administrator",
+ "module": "Operation",
+ "name": "Transaction BDC",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,41 @@
+{
+ "app": "capex",
+ "charts": [],
+ "content": "[{\"id\":\"DH5jKsuEXs\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\">BDC Reports</span>\",\"col\":12}},{\"id\":\"WX1-514M3q\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Seller-Buyer Report\",\"col\":3}}]",
+ "creation": "2025-10-13 09:32:35.908587",
+ "custom_blocks": [],
+ "docstatus": 0,
+ "doctype": "Workspace",
+ "for_user": "",
+ "hide_custom": 0,
+ "icon": "chart",
+ "idx": 0,
+ "indicator_color": "green",
+ "is_hidden": 0,
+ "label": "BDC Reports",
+ "link_type": "DocType",
+ "links": [],
+ "modified": "2025-10-13 12:08:15.481227",
+ "modified_by": "Administrator",
+ "module": "Operation",
+ "name": "BDC Reports",
+ "number_cards": [],
+ "owner": "Administrator",
+ "parent_page": "",
+ "public": 1,
+ "quick_lists": [],
+ "roles": [],
+ "sequence_id": 71.0,
+ "shortcuts": [
+  {
+   "color": "Grey",
+   "doc_view": "List",
+   "label": "Seller-Buyer Report",
+   "link_to": "Seller-Buyer Report",
+   "report_ref_doctype": "Transaction BDC",
+   "type": "Report"
+  }
+ ],
+ "title": "BDC Reports",
+ "type": "Workspace"
+}
